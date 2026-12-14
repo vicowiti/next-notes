@@ -1,8 +1,8 @@
 import { getNotes } from "./services/notes";
 
-const Home = () => {
+const Home = async () => {
   console.log("hello next.js");
-  const notes = getNotes();
+  const notes = await getNotes(false);
   return (
     <div>
       <div>

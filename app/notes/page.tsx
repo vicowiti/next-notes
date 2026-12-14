@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getNotes } from "../services/notes";
+import { notFound } from "next/navigation";
 
 const Notes = async ({
   searchParams,
@@ -8,10 +9,14 @@ const Notes = async ({
 }) => {
   const { important } = await searchParams;
   const showImportant = important === "true";
-  const allNotes = getNotes();
+  const allNotes = await getNotes(showImportant);
   const notes = showImportant
     ? allNotes.filter((note) => note.important)
     : allNotes;
+
+  if (!notes) {
+    return notFound();
+  }
 
   return (
     <div>
@@ -22,7 +27,7 @@ const Notes = async ({
         </Link>
       </div>
       <ul>
-        {notes.map((note) => (
+        {notes?.map((note) => (
           <li key={note.id}>
             <Link href={`/notes/${note.id}`}>{note.content}</Link>
             {note.important && <strong> (important)</strong>}
