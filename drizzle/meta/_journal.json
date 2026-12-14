@@ -8,6 +8,20 @@
       "when": 1797230774271,
       "tag": "0000_dry_wither",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797238875741,
+      "tag": "0001_young_malcolm_colcord",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797239452386,
+      "tag": "0002_bright_sprite",
+      "breakpoints": true
     }
   ]
 }
